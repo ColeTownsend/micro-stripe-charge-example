@@ -21,10 +21,9 @@ It takes the token and applies a charge with the amount from the POST request.
 Steps to deploy the server that creates the charge given a json body like above.
 
 1. `cd` into the `/api` folder and run `yarn install`.
-2. Create an `.env` file matching `sample.env` with your Stripe secret key (test or otherwise).
-3. Go to line 9 in `posts.js` and change `res.setHeader('Access-Control-Allow-Origin', 'https://micro-stripe.twnsnd.co');` to the origin of your choosing.
-4. Run `now deploy --dotenv` to deploy this server
-5. Copy down the domain
+2. Create an `.env` file with your Stripe secret key (`STRIPE_SECRET_KEY`) and the `ORIGIN` of your choosing (the domain of your front end).
+3. Run `now deploy --dotenv` to deploy this server
+4. Copy down the domain
 
 The microservice instance is now up and running. This works best with domains using [zeit.world](zeit.world) etc. because you need to know both the api domain and the static client side domain in order to make a secure `origin`. Otherwise you can just set the `Access-Control-Allow-Origin` to `'*'` but this allows any domain to make a request and is not as secure.
 
@@ -32,6 +31,6 @@ The microservice instance is now up and running. This works best with domains us
 Steps to deploy the static site that using Stripe's api to generate a token given card input. This example using the brand new [Stripe Elements](https://stripe.com/docs/elements) which allows you to customize your inputs but reap all the benefits of their error checking.
 
 5. `cd` into the `/app` folder
-6. Change the stripe token on `Line 219` to your Stripe public key
-7. Change the ajax url on `Line 280` to the domain of the microservice you just deployed
-6. Run `now` to deploy this static site
+6. In `index.html`, change the Stripe public key (the `Stripe('pk_test_...')` call) to your Stripe public key
+7. In `index.html`, change the ajax url (the `url` in the `$.ajax` call) to the domain of the microservice you just deployed
+8. Run `now` to deploy this static site
